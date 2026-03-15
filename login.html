@@ -1,0 +1,14 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<div class="card p-4">
+<h3>Login</h3>
+<form method="POST">
+{% csrf_token %}
+<input class="form-control mb-2" name="username" placeholder="Username">
+<input class="form-control mb-2" type="password" name="password" placeholder="Password">
+<button class="btn btn-primary">Login</button>
+</form>
+<p class="mt-2">Create account: <a href="/signup/">Signup</a></p>
+</div>
+{% endblock %}

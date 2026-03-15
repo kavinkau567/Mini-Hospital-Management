@@ -1,0 +1,18 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<h3>Doctor Dashboard</h3>
+<form method="POST" class="card p-3 mb-3">
+{% csrf_token %}
+<input class="form-control mb-2" type="date" name="date">
+<input class="form-control mb-2" type="time" name="start">
+<input class="form-control mb-2" type="time" name="end">
+<button class="btn btn-primary">Create Slot</button>
+</form>
+<h4>Your Slots</h4>
+{% for s in slots %}
+<div class="alert alert-info">
+{{s.date}} {{s.start_time}} - {{s.end_time}} | Booked: {{s.is_booked}}
+</div>
+{% endfor %}
+{% endblock %}

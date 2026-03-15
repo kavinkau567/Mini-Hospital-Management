@@ -1,0 +1,13 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<h3>Available Slots</h3>
+{% for s in slots %}
+<div class="card p-3 mb-2">
+Doctor: {{s.doctor.username}}<br>
+Date: {{s.date}}<br>
+Time: {{s.start_time}}<br><br>
+<a class="btn btn-success" href="/book/{{s.id}}">Book</a>
+</div>
+{% endfor %}
+{% endblock %}
